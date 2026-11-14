@@ -28,7 +28,11 @@ concrete benefit or failure path, and smallest sufficient recommendation.
 
 Make the brief specific to the actual task.
 
+Keep the reviewed state stable while a reviewer examines it. If it changes, verify that each finding still applies before accepting it.
+
 ## Assess and bound follow-up
+
+When multiple reviews are already running, assess returned findings against the code as they arrive. Preserve the reviewed state until the remaining reviewers finish.
 
 The receiving agent checks recommendations independently using the skill's criteria. Preserve finding IDs. In a recheck brief, record acceptance, narrowing, or rejection with a short reason. Include this record in the report only when the user asks to audit decisions.
 
