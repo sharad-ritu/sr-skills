@@ -1,6 +1,6 @@
 # sr-skills
 
-Reusable agent skills by Sharad for Claude Code, Codex, and other coding agents.
+Skills for my personal workflows with Claude Code, Codex, and other coding agents. Developed with help from Codex and Claude.
 
 ## Skills
 
