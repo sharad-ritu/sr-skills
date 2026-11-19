@@ -72,7 +72,7 @@ Delegate one read-only reviewer, with no further delegation. Pass:
 - Both sides' intent, the user's decisions, the checks performed, and the restriction on unrequested unit tests.
 - A request to find lost intent, incorrect resolutions, and incompatibilities between changes that merged cleanly.
 
-When the `worth-doing` skill is available, apply it in both review roles and pass its accessible path to the reviewer.
+When the user explicitly requests `worth-doing` for the merge review, apply it in both review roles and pass its accessible path to the reviewer.
 
 Check findings independently against the code. Fix supported merge defects and rerun affected checks. Bring new behavior choices back to the user before editing them.
 

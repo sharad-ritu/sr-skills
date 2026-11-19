@@ -7,11 +7,11 @@ Reusable agent skills by Sharad for Claude Code, Codex, and other coding agents.
 | Skill | Say | What it does |
 | --- | --- | --- |
 | [just-asking](skills/just-asking/SKILL.md) | "just asking" | Answers concisely in chat without changing files. Puts material related considerations after the main answer. |
-| [worth-doing](skills/worth-doing/SKILL.md) | "worth doing" | Filters review findings and improvement suggestions by evidence, current benefit, cost, and scope. Works for reviewers and agents assessing their feedback. |
+| [worth-doing](skills/worth-doing/SKILL.md) | `/worth-doing` | Filters review findings and improvement suggestions by evidence, current benefit, cost, and scope. Works for reviewers and agents assessing their feedback. |
 | [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a delegated review, then stops staged. Reports related PR status. |
 | [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates Markdown or light-theme HTML documents organized for their purpose, with necessary context, sources, and useful visuals. |
 
-The agent can select `just-asking` and `worth-doing` from ordinary language. `guided-merge` and `write-doc` run only when invoked by name.
+The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, and `write-doc` run only when invoked by name.
 
 You can invoke any skill by name. These examples show each agent's syntax:
 
@@ -39,15 +39,15 @@ Read-only investigation is allowed. Code snippets, diagrams, and HTML visuals st
 Use it for a direct review, suggestions, or a delegated review:
 
 ```text
-Review this feature using worth-doing.
+/worth-doing Review this feature.
 ```
 
 ```text
-Suggest improvements to this module using worth-doing.
+$worth-doing Suggest improvements to this module.
 ```
 
 ```text
-Delegate a review using worth-doing. Pass the skill to the reviewer
+$worth-doing Delegate a review. Pass the skill to the reviewer
 and independently assess its recommendations before acting.
 ```
 
@@ -92,7 +92,7 @@ It follows the project's document locations, otherwise saving under `docs/` in a
 Combine the skills to keep a review in chat:
 
 ```text
-Just asking: delegate a review of this feature using worth-doing.
+$worth-doing Just asking: delegate a review of this feature.
 Report worthwhile recommendations without making changes.
 ```
 

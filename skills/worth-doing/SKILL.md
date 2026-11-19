@@ -1,6 +1,7 @@
 ---
 name: worth-doing
-description: "Judge which recommendations are worth acting on. Use when the user says 'worth doing' or 'worth-doing', or when producing a review or assessing review feedback."
+description: "Judge which review findings and suggested improvements are worth acting on."
+disable-model-invocation: true
 ---
 
 # Worth doing
@@ -25,7 +26,7 @@ Read the relevant implementation and callers before accepting a claim. Ask:
 
 A nullable schema or permissive type alone does not establish a reachable bug. Check relevant write paths, validation, and existing data when they affect the claim. Conversely, a convention or a few valid rows do not prove invalid data impossible.
 
-Keep likelihood, impact, and confidence distinct, and state each in words backed by evidence. A rare but credible authorization failure or data-loss scenario may matter greatly. A cheap fix is not worthwhile merely because it is cheap. Performance claims need evidence relevant to actual usage; simplification can be justified by the code itself.
+Weigh likelihood, impact, and confidence separately. State uncertainty when it affects the decision. A rare but credible authorization failure or data-loss scenario may matter greatly. A cheap fix is not worthwhile merely because it is cheap. Performance claims need evidence relevant to actual usage; simplification can be justified by the code itself.
 
 ## Decide what deserves attention
 
@@ -35,6 +36,8 @@ Assign each candidate one decision:
 - **Follow up.** A worthwhile issue belongs outside this task. Surface it only if its importance justifies interrupting the user. Create a ticket only when requested.
 - **Investigate.** A specific missing fact could change the decision. Make a targeted check within the authorized scope. If it remains unresolved, report the uncertainty only when consequential, without presenting it as a proven defect or a clean result.
 - **Omit.** The claim is unsupported, already prevented, irrelevant, or costs more than it helps.
+
+If the behavior is clear but the fix depends on a product decision, explain the tradeoff and identify what the owner needs to decide.
 
 Filter before reporting. The report carries only Do now findings and the Follow up and Investigate items that earned the user's attention.
 
@@ -50,6 +53,6 @@ When delegating or assessing a delegated review, read [Delegated reviews](refere
 
 Read and apply the `unslop` skill to the report. If it is not in the available skills list, read `../unslop/SKILL.md` relative to this skill's directory. If neither exists, write in plain, direct language.
 
-Lead with worthwhile findings, highest impact first. For each, give a stable ID, decision, location, concrete problem or benefit, supporting evidence, and smallest sufficient recommendation. Keep it concise. Skip empty sections and rejected-finding inventories unless the user asks to audit the decisions.
+Lead with worthwhile findings, highest impact first. For each, give the decision, location, concrete problem or benefit, supporting evidence, and smallest sufficient recommendation. Use stable IDs when delegating or rechecking findings. Skip empty sections and rejected-finding inventories unless the user asks to audit the decisions.
 
 Stop when the scoped review and any consequential uncertainties are reported. If nothing qualifies, that is a valid outcome: say that no worthwhile changes were identified within the reviewed scope. State material review limitations.
