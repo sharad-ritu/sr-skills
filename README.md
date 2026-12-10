@@ -8,8 +8,8 @@ Skills for my personal workflows with Claude Code, Codex, and other coding agent
 | --- | --- | --- |
 | [just-asking](skills/just-asking/SKILL.md) | "just asking" | Answers concisely in chat without changing files. Puts material related considerations after the main answer. |
 | [worth-doing](skills/worth-doing/SKILL.md) | `/worth-doing` | Filters review findings and improvement suggestions by evidence, current benefit, cost, and scope. Works for reviewers and agents assessing their feedback. |
-| [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a delegated review, then stops staged. Reports related PR status. |
-| [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates Markdown or light-theme HTML documents organized for their purpose, with necessary context, sources, and useful visuals. |
+| [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a review by another model, then stops staged. Reports related PR status. |
+| [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short light-theme HTML or Markdown documents organized for their purpose, with necessary context, sources, and real diagrams. |
 
 The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, and `write-doc` run only when invoked by name.
 
@@ -65,9 +65,9 @@ Invoke it to merge branches or resolve an in-progress merge, rebase, or cherry-p
 /guided-merge Resolve the conflicts in this rebase.
 ```
 
-A conflict-free merge runs relevant checks, creates a merge commit if needed, and pushes the target branch. It adds no co-author trailers and honors narrower instructions such as "do not push."
+A conflict-free merge runs relevant checks, creates a merge commit if needed, and pushes the target branch. Type and lint errors are reported but do not block the push, unless your instructions require those checks or they would fail deployment. It adds no co-author trailers and honors narrower instructions such as "do not push." When the merge is done, it switches back to the branch you started on.
 
-If conflicts occur, mechanical resolutions proceed directly. Behavior choices reach you with project context, focused diffs, and a recommendation before dependent edits. After checks and a delegated review, the resolution stays staged and the operation remains unfinished. A subsequent explicit instruction is required to commit, continue, or push. Answering a resolution question does not authorize completion.
+If conflicts occur, mechanical resolutions proceed directly. Behavior choices reach you with project context, focused diffs, and a recommendation before dependent edits. After checks and a review by a subagent, the resolution stays staged and the operation remains unfinished. The reviewer comes from the other model family at medium effort: the latest Claude Opus when Codex merges, and the latest GPT Sol when Claude merges. If that model is unavailable, the reviewer uses the merging agent's model and settings. A subsequent explicit instruction is required to commit, continue, or push. Answering a resolution question does not authorize completion.
 
 It reports matching GitHub PR status and only closes PRs or deletes branches when you ask. The final `After this merge` section lists specific remaining checks and follow-ups.
 
@@ -83,9 +83,9 @@ Invoke it with the document you need:
 /write-doc Summarize this research as HTML for product and engineering readers.
 ```
 
-It infers the purpose and audience from context, and asks when missing information would materially change the document. Markdown is the default. HTML uses a self-contained light theme, with interaction when it helps the reader.
+It infers the purpose and audience from context, and asks when missing information would materially change the document. HTML is the default, with a self-contained light theme and interaction when it helps the reader. Ask for Markdown when you want it. Documents stay short, include only what you asked for, and use diagrams only for real structure.
 
-It follows the project's document locations, otherwise saving under `docs/` in a project or the current directory outside one. You can specify the format and destination in your request.
+It follows the project's document locations, otherwise saving under `docs/` in a project or `~/Downloads` outside one. You can specify the format and destination in your request.
 
 ### Combining them
 

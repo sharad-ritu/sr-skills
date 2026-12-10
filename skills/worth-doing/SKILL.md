@@ -23,10 +23,11 @@ Read the relevant implementation and callers before accepting a claim. Ask:
 - For an improvement, what becomes simpler, faster, easier to change, or more useful now? An improvement need not prevent a failure, but speculative future flexibility is insufficient.
 - How much does the benefit matter at relevant usage? Weigh it against implementation effort, added complexity, and regression risk.
 - What is the smallest sufficient change? Consider deletion, narrowing the change, or using an existing mechanism before adding an abstraction or defensive check.
+- Does the codebase already accept the same risk in comparable paths? If it does, the finding is at most Follow up for consistency, unless this path is meaningfully more exposed.
 
 A nullable schema or permissive type alone does not establish a reachable bug. Check relevant write paths, validation, and existing data when they affect the claim. Conversely, a convention or a few valid rows do not prove invalid data impossible.
 
-Weigh likelihood, impact, and confidence separately. State uncertainty when it affects the decision. A rare but credible authorization failure or data-loss scenario may matter greatly. A cheap fix is not worthwhile merely because it is cheap. Performance claims need evidence relevant to actual usage; simplification can be justified by the code itself.
+Weigh likelihood, impact, and confidence separately. State uncertainty when it affects the decision. A rare but credible failure matters greatly when it grants access the actor never had or loses data. A brief window of stale state, where the actor had legitimate access a moment earlier, matters less. A cheap fix is not worthwhile merely because it is cheap. Performance claims need evidence relevant to actual usage; simplification can be justified by the code itself.
 
 ## Decide what deserves attention
 
@@ -53,6 +54,6 @@ When delegating or assessing a delegated review, read [Delegated reviews](refere
 
 Read and apply the `unslop` skill to the report. If it is not in the available skills list, read `../unslop/SKILL.md` relative to this skill's directory. If neither exists, write in plain, direct language.
 
-Lead with worthwhile findings, highest impact first. For each, give the decision, location, concrete problem or benefit, supporting evidence, and smallest sufficient recommendation. Use stable IDs when delegating or rechecking findings. Skip empty sections and rejected-finding inventories unless the user asks to audit the decisions.
+Lead with worthwhile findings, highest impact first. Start each finding with one plain sentence saying what could go wrong or improve. Then give the decision, location, concrete problem or benefit, supporting evidence, and smallest sufficient recommendation. Use stable IDs when delegating or rechecking findings. Skip empty sections and rejected-finding inventories unless the user asks to audit the decisions.
 
 Stop when the scoped review and any consequential uncertainties are reported. If nothing qualifies, that is a valid outcome: say that no worthwhile changes were identified within the reviewed scope. State material review limitations.

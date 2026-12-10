@@ -1,6 +1,6 @@
 # Document shapes
 
-Use the closest row as a coverage check. Adapt the headings and omit sections that do not serve the purpose. For a hybrid document, choose one primary purpose and add only the needed elements from another row.
+Use the closest row to order the content. Include only the elements the request needs, adapt the headings, and omit the rest. For a hybrid document, choose one primary purpose and add only the needed elements from another row.
 
 | Purpose | Lead with | Include as needed |
 | --- | --- | --- |
@@ -11,5 +11,6 @@ Use the closest row as a coverage check. Adapt the headings and omit sections th
 | Task list | The goal and next executable actions. | For each task, the action, completion condition, dependencies, and any known owner, deadline, or blocker. Order by dependencies and priority. |
 | Questions for someone | Why their input is needed and what it will unblock. | Grouped, answerable questions. Give each question the context needed to answer and the decision its answer affects. Include neutral options when they reduce effort. |
 | Explanation | The main idea and why it matters. | Minimum background, how it works, a concrete example or diagram, limits, and specialist detail where needed. |
+| Study guide | A plain one-sentence definition of each topic. | For each topic, a small concrete example, how it works, how to answer it in an interview, and common follow-up questions. Keep each topic short enough to scan. |
 
 Keep evidence and detail beside the statement or item they explain. Use tables when readers need to compare the same fields across items, and short sections when the evidence needs more space.

@@ -1,5 +1,5 @@
 interface:
   display_name: "Write Doc"
-  short_description: "Create clear Markdown or light-theme HTML documents"
+  short_description: "Create short, clear light-theme HTML or Markdown documents"
 policy:
   allow_implicit_invocation: false

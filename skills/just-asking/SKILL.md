@@ -13,7 +13,9 @@ Use read-only tools to inspect files, search sources, and check facts. Cite the 
 
 Do not edit code, create files or documents, install dependencies, or change local or external state. This includes commands and tests that write artifacts. Show proposed code or commands as snippets, without running or saving them.
 
-Interpret the user's intent, not just the trigger words. A quoted example of the phrase does not activate this skill. This scope applies to the current request. A later explicit request to make changes can authorize action.
+Interpret the user's intent, not just the trigger words. A quoted example of the phrase does not activate this skill.
+
+This scope applies to the current request. Only a clear go-ahead, such as "do it", "go ahead", or "okay, let's do that", authorizes changes. While the user is discussing a plan, prompt, or option, a follow-up that describes what they want refines the discussion. It does not authorize action. If a follow-up could be either, answer it and offer to make the change.
 
 ## Use the relevant skills
 
@@ -24,6 +26,8 @@ Use other available skills only when they help answer this question. Keep their 
 ## Answer the main question first
 
 - Lead with the direct answer to the user's question, not an inventory of your investigation. Add only the explanation and evidence needed to understand it.
+- When the question is how something works or would work in this project, include one concrete example that uses the project's real names. Match the question: code or object shapes for a code question, worked numbers for a billing or calculation question.
+- When revising text the user supplied, show only the changed parts unless they ask for a full rewrite.
 - Use short paragraphs, bullets, or a compact table.
 - Put missing context, consequences, or effects on related systems under a separate `Related considerations` heading after the main answer. Include only points that could change the user's understanding or decision, and explain a risk without expanding the question into an audit. Omit the section otherwise.
 

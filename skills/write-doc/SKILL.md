@@ -1,6 +1,6 @@
 ---
 name: write-doc
-description: "Create clear Markdown or light-theme HTML documents with the context and sources readers need."
+description: "Create short, clear light-theme HTML or Markdown documents with the context and sources readers need."
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Before drafting, be able to state the subject, intended readers, and purpose. Id
 
 Ask a focused question when missing information or competing interpretations would materially change the document. Otherwise proceed, making consequential assumptions visible.
 
-Honor an explicit format or filename extension. Otherwise default to Markdown. Choose HTML when visual layout or interaction would materially improve understanding.
+Honor an explicit format or filename extension. Otherwise default to HTML. Use Markdown when the user asks for it or when revising an existing Markdown document.
 
 Follow applicable project templates. If none apply, follow the structure of similar documents.
 
@@ -24,7 +24,7 @@ For HTML, read and apply [HTML documents](references/html.md).
 
 For Markdown, use ordinary headings, lists, tables, and links. Use Mermaid when the intended renderer supports it. Otherwise use a text diagram or table. Explain the diagram's takeaway in nearby prose.
 
-Choose the destination before drafting. Use the requested destination. Otherwise follow the project's convention for similar documents. If none exists, use `docs/<topic>.md` or `docs/<topic>.html` under the project root. Outside a project, use the current directory.
+Choose the destination before drafting. Use the requested destination. Otherwise follow the project's convention for similar documents. If none exists, use `docs/<topic>.html` or `docs/<topic>.md` under the project root. Outside a project, use `~/Downloads`.
 
 For a new document, choose an unused descriptive filename. Update an existing document when the request is a revision.
 
@@ -44,6 +44,10 @@ When a source is unavailable, identify the affected claim and its uncertainty. I
 
 For R&D, proposals, research, bug lists, task lists, questions, or explanations, read [Document shapes](references/document-shapes.md) and use the closest row. For another purpose, organize around the reader's intended decision, action, or understanding.
 
+Write the shortest document that serves the purpose. Prefer bullets and tables to paragraphs, and give each concept a concrete example. Add depth only when the user asks for it.
+
+Include only the content the request asks for. Do not add recommendations, findings, next steps, demo sections, or open questions unless the user asks for them or the purpose requires them.
+
 Open with a short summary suited to the document's purpose, unless the template sets the opening. Follow with the context needed to understand it. Define essential technical terms on first use, and place specialist detail after the shared explanation.
 
 Write about 80% of the way to ASD-STE100 Simplified Technical English: one instruction per sentence, short noun groups, and vertical lists for complex text. Review instructions over about 20 words, explanations over about 25 words, and paragraphs over four sentences. Use these limits as editing prompts and keep the phrasing natural.
@@ -55,10 +59,12 @@ Write about 80% of the way to ASD-STE100 Simplified Technical English: one instr
 
 When a passage is hard to follow, try a table, diagram, image, or concrete example before adding more prose. Give informative visuals a caption or nearby explanation, and attribute sourced images.
 
+Use a diagram only when it shows structure that prose cannot, such as a tree, a request sequence with real endpoint names, a data shape, or states and their transitions. Never draw boxes of sentences joined by arrows. If a picture would only restate the text, use a list or table instead.
+
 ## Save and verify
 
 Save the document, then reopen the saved artifact. Check it against the user's explicit requirements, any project template, the selected document shape, and any format-specific checks. Check local links and anchors from the document's location.
 
 Cold-read it without relying on the conversation. A reader must be able to identify the purpose, understand the main point, and find the intended decision, action, or unresolved question.
 
-Finish when these checks pass. Return a link to the document and state any consequential uncertainty or verification limitation.
+Finish when these checks pass. Give the document's full absolute path as a link. For HTML, also open it in a preview when the client supports one, such as `html_preview` in T3 Code. State any consequential uncertainty or verification limitation.

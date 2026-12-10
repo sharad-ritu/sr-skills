@@ -24,7 +24,9 @@ Use callouts for information that changes interpretation or action, such as a de
 
 Give tables clear headers and units. Use header cells with the appropriate scope. Align comparable numbers consistently, and express status in text as well as color.
 
-Give SVG diagrams a responsive `viewBox`, readable labels, and an accessible title and description. Explain their main point in nearby text. Provide underlying values in text or a table when readers need them to assess a chart.
+Draw a diagram only for real structure, such as a tree, a sequence of requests, a data shape, or states and transitions. Do not draw boxes of sentences joined by arrows.
+
+Give SVG diagrams a responsive `viewBox`, readable labels, and an accessible title and description. Leave room for every label so that no text, box, or line overlaps or gets clipped. Explain their main point in nearby text. Provide underlying values in text or a table when readers need them to assess a chart.
 
 ## Add interaction for a reading task
 
@@ -44,7 +46,7 @@ Make tables and diagrams fit the printed width. Keep headings with the content t
 
 ## Verify the saved file
 
-When a renderer is available, open the saved file and inspect a wide and narrow viewport. Check the light theme, readable text, tables, diagrams, links, and overflow.
+Open the saved file in a browser or preview tool and inspect a wide and narrow viewport. Check the light theme, readable text, tables, links, and overflow. Look at every diagram and fix any overlapping or clipped text, boxes, or lines.
 
 Exercise each interaction by keyboard. Check essential content with JavaScript disabled and inspect print output.
 
