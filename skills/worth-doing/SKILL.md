@@ -23,7 +23,7 @@ Read the relevant implementation and callers before accepting a claim. Ask:
 - For an improvement, what becomes simpler, faster, easier to change, or more useful now? An improvement need not prevent a failure, but speculative future flexibility is insufficient.
 - How much does the benefit matter at relevant usage? Weigh it against implementation effort, added complexity, and regression risk.
 - What is the smallest sufficient change? Consider deletion, narrowing the change, or using an existing mechanism before adding an abstraction or defensive check.
-- Does the codebase already accept the same risk in comparable paths? If it does, the finding is at most Follow up for consistency, unless this path is meaningfully more exposed.
+- What do comparable paths tell you about project conventions and accepted trade-offs? A deliberate convention can weaken a speculative concern. Judge a demonstrated defect by its impact and scope even when other paths repeat it.
 
 A nullable schema or permissive type alone does not establish a reachable bug. Check relevant write paths, validation, and existing data when they affect the claim. Conversely, a convention or a few valid rows do not prove invalid data impossible.
 

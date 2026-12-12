@@ -10,8 +10,9 @@ Skills for my personal workflows with Claude Code, Codex, and other coding agent
 | [worth-doing](skills/worth-doing/SKILL.md) | `/worth-doing` | Filters review findings and improvement suggestions by evidence, current benefit, cost, and scope. Works for reviewers and agents assessing their feedback. |
 | [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a review by another model, then stops staged. Reports related PR status. |
 | [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short light-theme HTML or Markdown documents organized for their purpose, with necessary context, sources, and real diagrams. |
+| [match-sibling](skills/match-sibling/SKILL.md) | `/match-sibling` | Brings a feature in line with a finished sibling feature across UI and backend. Fixes drift and asks about real differences. |
 
-The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, and `write-doc` run only when invoked by name.
+The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, `write-doc`, and `match-sibling` run only when invoked by name.
 
 You can invoke any skill by name. These examples show each agent's syntax:
 
@@ -65,7 +66,9 @@ Invoke it to merge branches or resolve an in-progress merge, rebase, or cherry-p
 /guided-merge Resolve the conflicts in this rebase.
 ```
 
-A conflict-free merge runs relevant checks, creates a merge commit if needed, and pushes the target branch. Type and lint errors are reported but do not block the push, unless your instructions require those checks or they would fail deployment. It adds no co-author trailers and honors narrower instructions such as "do not push." When the merge is done, it switches back to the branch you started on.
+A conflict-free merge runs relevant checks, creates a merge commit if needed, and pushes the target branch. On a retry, it checks whether the source reached the remote target or only the local branch. It asks before publishing unrelated commits.
+
+Type and lint errors block the push only when you or the project require those checks or the errors would fail deployment. The report marks each failure as introduced, pre-existing, or unverified. The skill adds no co-author trailers and honors narrower instructions such as "do not push." When the merge is done, it switches back to the branch you started on if the working tree is clean.
 
 If conflicts occur, mechanical resolutions proceed directly. Behavior choices reach you with project context, focused diffs, and a recommendation before dependent edits. After checks and a review by a subagent, the resolution stays staged and the operation remains unfinished. The reviewer comes from the other model family at medium effort: the latest Claude Opus when Codex merges, and the latest GPT Sol when Claude merges. If that model is unavailable, the reviewer uses the merging agent's model and settings. A subsequent explicit instruction is required to commit, continue, or push. Answering a resolution question does not authorize completion.
 
@@ -83,9 +86,25 @@ Invoke it with the document you need:
 /write-doc Summarize this research as HTML for product and engineering readers.
 ```
 
-It infers the purpose and audience from context, and asks when missing information would materially change the document. HTML is the default, with a self-contained light theme and interaction when it helps the reader. Ask for Markdown when you want it. Documents stay short, include only what you asked for, and use diagrams only for real structure.
+It infers the purpose and audience from context, and asks when missing information would materially change the document. HTML is the default, with a self-contained light theme and interaction when it helps the reader. Ask for Markdown when you want it. Study guides walk through examples and explain why they work. Interview prep includes answers to common follow-up questions.
 
 It follows the project's document locations, otherwise saving under `docs/` in a project or `~/Downloads` outside one. You can specify the format and destination in your request.
+
+### match-sibling
+
+Name the feature to fix and the one it should match:
+
+```text
+/match-sibling Make the receipt voucher match the journal voucher.
+```
+
+```text
+/match-sibling Make departments, employees, and designations consistent.
+```
+
+Name a specific aspect, such as a list's sort order, to limit the comparison. A general request covers the whole feature. The skill follows the same user actions in both features, across frontend and backend repositories when needed. It checks other branches for relevant differences and asks when the choice matters and the intended reference is unclear.
+
+It fixes drift, keeps intentional differences, and flags places where the target works better. It groups product questions together with recommendations. Changes to the reference or the behavior of other shared-code consumers need your approval. It compares pages visually when a preview is available and leaves changes uncommitted.
 
 ### Combining them
 
@@ -140,7 +159,11 @@ Keep the folder name equal to the skill's `name`, and keep `unslop` beside the o
 
 ### Contribute
 
-Each skill lives in `skills/<name>/SKILL.md`, with optional `references/` and Codex metadata in `agents/openai.yaml`. Test a local change with:
+Each skill lives in `skills/<name>/SKILL.md`, with optional `references/` and Codex metadata in `agents/openai.yaml`.
+
+The [behavioral scenarios](evals/) cover each skill. In a fresh conversation, point the agent at the checkout's skill file and supply only the scenario setup and prompt. Compare its actions and output with the expected behavior. Keep related turns together. Use disposable projects and local test remotes for any changes, or ask for a dry run.
+
+To install the checkout globally after testing:
 
 ```bash
 npx skills add . --skill '*' -g

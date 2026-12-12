@@ -11,6 +11,6 @@ Use the closest row to order the content. Include only the elements the request 
 | Task list | The goal and next executable actions. | For each task, the action, completion condition, dependencies, and any known owner, deadline, or blocker. Order by dependencies and priority. |
 | Questions for someone | Why their input is needed and what it will unblock. | Grouped, answerable questions. Give each question the context needed to answer and the decision its answer affects. Include neutral options when they reduce effort. |
 | Explanation | The main idea and why it matters. | Minimum background, how it works, a concrete example or diagram, limits, and specialist detail where needed. |
-| Study guide | A plain one-sentence definition of each topic. | For each topic, a small concrete example, how it works, how to answer it in an interview, and common follow-up questions. Keep each topic short enough to scan. |
+| Study guide | What the concept means and what problem it solves. | Work through a concrete example step by step. Explain why each step leads to the result and where the approach falls short. For interview prep, include a concise answer the reader can give aloud and common follow-up questions with answers. |
 
 Keep evidence and detail beside the statement or item they explain. Use tables when readers need to compare the same fields across items, and short sections when the evidence needs more space.

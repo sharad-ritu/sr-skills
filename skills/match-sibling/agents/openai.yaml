@@ -1,0 +1,5 @@
+interface:
+  display_name: "Match Sibling"
+  short_description: "Bring a feature in line with a sibling feature it should match"
+policy:
+  allow_implicit_invocation: false

@@ -42,15 +42,15 @@ When a source is unavailable, identify the affected claim and its uncertainty. I
 
 ## Compose for the reader
 
-For R&D, proposals, research, bug lists, task lists, questions, or explanations, read [Document shapes](references/document-shapes.md) and use the closest row. For another purpose, organize around the reader's intended decision, action, or understanding.
+For R&D, proposals, research, bug lists, task lists, questions, explanations, or study guides, read [Document shapes](references/document-shapes.md) and use the closest row. For another purpose, organize around the reader's intended decision, action, or understanding.
 
-Write the shortest document that serves the purpose. Prefer bullets and tables to paragraphs, and give each concept a concrete example. Add depth only when the user asks for it.
+Include enough detail for the reader to achieve the document's purpose. Cut anything that doesn't help. Use concrete examples to explain unfamiliar concepts, bullets for steps, and tables for comparisons.
 
 Include only the content the request asks for. Do not add recommendations, findings, next steps, demo sections, or open questions unless the user asks for them or the purpose requires them.
 
 Open with a short summary suited to the document's purpose, unless the template sets the opening. Follow with the context needed to understand it. Define essential technical terms on first use, and place specialist detail after the shared explanation.
 
-Write about 80% of the way to ASD-STE100 Simplified Technical English: one instruction per sentence, short noun groups, and vertical lists for complex text. Review instructions over about 20 words, explanations over about 25 words, and paragraphs over four sentences. Use these limits as editing prompts and keep the phrasing natural.
+Give one instruction per sentence. Keep noun groups short and break complex lists onto separate lines. Review instructions over about 20 words, explanations over about 25 words, and paragraphs over four sentences. Use these limits as editing prompts and keep the phrasing natural.
 
 - Use one term for each concept or action throughout the document. Use actual code symbols and command names where relevant.
 - Make every pronoun refer to one clear thing. Repeat the noun when the reference could be ambiguous.
