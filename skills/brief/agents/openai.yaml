@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brief"
+  short_description: "Agree on a short brief, then build the feature end to end"
+policy:
+  allow_implicit_invocation: false

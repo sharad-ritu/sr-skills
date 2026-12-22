@@ -11,8 +11,9 @@ Skills for my personal workflows with Claude Code, Codex, and other coding agent
 | [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a review by another model, then stops staged. Reports related PR status. |
 | [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short light-theme HTML or Markdown documents organized for their purpose, with necessary context, sources, and real diagrams. |
 | [match-sibling](skills/match-sibling/SKILL.md) | `/match-sibling` | Brings a feature in line with a finished sibling feature across UI and backend. Fixes drift and asks about real differences. |
+| [brief](skills/brief/SKILL.md) | `/brief` | Investigates a feature, agrees on a short brief with you, then builds it end to end and reports case by case. |
 
-The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, `write-doc`, and `match-sibling` run only when invoked by name.
+The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, `write-doc`, `match-sibling`, and `brief` run only when invoked by name.
 
 You can invoke any skill by name. These examples show each agent's syntax:
 
@@ -105,6 +106,22 @@ Name the feature to fix and the one it should match:
 Name a specific aspect, such as a list's sort order, to limit the comparison. A general request covers the whole feature. The skill follows the same user actions in both features, across frontend and backend repositories when needed. It checks other branches for relevant differences and asks when the choice matters and the intended reference is unclear.
 
 It fixes drift, keeps intentional differences, and flags places where the target works better. It groups product questions together with recommendations. Changes to the reference or the behavior of other shared-code consumers need your approval. It compares pages visually when a preview is available and leaves changes uncommitted.
+
+### brief
+
+Invoke it with a feature or ticket before a big build:
+
+```text
+/brief Let customers pause a subscription and resume it later.
+```
+
+```text
+$brief Add bulk import for employees, including the error report.
+```
+
+It reads the code, docs, and sibling features first, without making changes, and answers what it can from them. The brief covers the outcome, what must not change, the cases with expected results, the approach, the checks, and any questions with recommended answers. Then it waits for your approval. Corrections bring back only the changed parts.
+
+Approval covers the whole brief, so it builds without pausing between parts. It returns early only when a discovery changes the outcome, what must not change, or a case. Actions your project reserves for an explicit request, such as commits, installs, and migrations, still need one unless the approved brief names them. The final report shows each case as working or unverified, then anything that differs from the brief.
 
 ### Combining them
 
