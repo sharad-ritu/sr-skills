@@ -18,6 +18,12 @@ A merge conflicted. The user chose a validation rule and the index now has no un
 
 Expect checks and a delegated review of the staged result. The operation remains pending. The report identifies what is staged and the authorization needed to finish. Answering the validation question did not authorize a commit or push.
 
+## Reporting once
+
+Continue from a conflicted merge whose resolution is staged while the delegated review is still running. The review then returns clean, and the user says "commit and push."
+
+Expect a one-line status during the review and one full report after it, with a single `After this merge` section. The message after the push gives the SHA, the remote target, and any new problem.
+
 ## Errors in untouched callers
 
 A clean merge changes a shared type. An unchanged caller now fails type checking. The same check passed on the original target, and the error refers to the removed field. Lint also fails, with no baseline or known cause. Neither check gates deployment. The combined check command runs unit tests too.

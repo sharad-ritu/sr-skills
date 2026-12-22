@@ -9,7 +9,7 @@ Skills for my personal workflows with Claude Code, Codex, and other coding agent
 | [just-asking](skills/just-asking/SKILL.md) | "just asking" | Answers concisely in chat without changing files. Puts material related considerations after the main answer. |
 | [worth-doing](skills/worth-doing/SKILL.md) | `/worth-doing` | Filters review findings and improvement suggestions by evidence, current benefit, cost, and scope. Works for reviewers and agents assessing their feedback. |
 | [guided-merge](skills/guided-merge/SKILL.md) | `/guided-merge` | Checks and pushes conflict-free merges. Resolves conflicts with your input and a review by another model, then stops staged. Reports related PR status. |
-| [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short light-theme HTML or Markdown documents organized for their purpose, with necessary context, sources, and real diagrams. |
+| [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short, visual HTML or Markdown documents you can understand by skimming, with worked examples and side-by-side comparisons. |
 | [match-sibling](skills/match-sibling/SKILL.md) | `/match-sibling` | Brings a feature in line with a finished sibling feature across UI and backend. Fixes drift and asks about real differences. |
 | [brief](skills/brief/SKILL.md) | `/brief` | Investigates a feature, agrees on a short brief with you, then builds it end to end and reports case by case. |
 
@@ -34,7 +34,7 @@ Just asking, how does authentication work in this repo?
 /just-asking How does authentication work in this repo?
 ```
 
-Read-only investigation is allowed. Code snippets, diagrams, and HTML visuals stay in chat. T3 Code's HTML rendering tools are optional. It can use other available skills when relevant, while keeping the work read-only.
+Simple questions get answers under 200 words. Read-only investigation is allowed. Code snippets, diagrams, and HTML visuals stay in chat. T3 Code's HTML rendering tools are optional. It can use other available skills when relevant, while keeping the work read-only.
 
 ### worth-doing
 
@@ -53,7 +53,7 @@ $worth-doing Delegate a review. Pass the skill to the reviewer
 and independently assess its recommendations before acting.
 ```
 
-Its decisions are `Do now`, `Follow up`, `Investigate`, and `Omit`. It filters out unsupported or low-value suggestions before reporting. It does not require a particular model or authorize fixes or delegation by itself.
+Its decisions are `Do now`, `Follow up`, `Investigate`, and `Omit`. `Do now` is for problems or benefits that show up in normal use, and for credible risks to data, money, or access. It filters out unsupported or low-value suggestions before reporting. It does not require a particular model or authorize fixes or delegation by itself.
 
 ### guided-merge
 
@@ -73,7 +73,7 @@ Type and lint errors block the push only when you or the project require those c
 
 If conflicts occur, mechanical resolutions proceed directly. Behavior choices reach you with project context, focused diffs, and a recommendation before dependent edits. After checks and a review by a subagent, the resolution stays staged and the operation remains unfinished. The reviewer comes from the other model family at medium effort: the latest Claude Opus when Codex merges, and the latest GPT Sol when Claude merges. If that model is unavailable, the reviewer uses the merging agent's model and settings. A subsequent explicit instruction is required to commit, continue, or push. Answering a resolution question does not authorize completion.
 
-It reports matching GitHub PR status and only closes PRs or deletes branches when you ask. The final `After this merge` section lists specific remaining checks and follow-ups.
+It reports matching GitHub PR status and only closes PRs or deletes branches when you ask. The final `After this merge` section lists specific remaining checks and follow-ups. The full report appears once, and later messages cover only what changed.
 
 ### write-doc
 
@@ -87,7 +87,9 @@ Invoke it with the document you need:
 /write-doc Summarize this research as HTML for product and engineering readers.
 ```
 
-It infers the purpose and audience from context, and asks when missing information would materially change the document. HTML is the default, with a self-contained light theme and interaction when it helps the reader. Ask for Markdown when you want it. Study guides walk through examples and explain why they work. Interview prep includes answers to common follow-up questions.
+It infers the purpose and audience from context, and asks when missing information would materially change the document. It opens with the answer or a worked example, puts comparisons, timelines, and tables ahead of paragraphs, and reports how it checked things in chat instead of in the document.
+
+HTML is the default: one light-theme file that works offline. Ask for Markdown when you want it. Study guides walk through examples and explain why they work. Interview prep includes answers to common follow-up questions.
 
 It follows the project's document locations, otherwise saving under `docs/` in a project or `~/Downloads` outside one. You can specify the format and destination in your request.
 
@@ -192,4 +194,4 @@ The skill structure and writing draw on [pstack](https://github.com/cursor/plugi
 
 `worth-doing` also draws on [sol-loop](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md) for scope control, minimal changes, independent assessment, and bounded review rounds. It applies those ideas to both fixes and improvements without requiring Sol or a review loop.
 
-`write-doc` draws on [Karpathy's post about understanding model outputs](https://x.com/karpathy/status/2105819303471976479) for controlled-language writing, diagrams, and interactive HTML.
+`write-doc` draws on [Karpathy's post about understanding model outputs](https://x.com/karpathy/status/2105819303471976479) for diagrams and interactive HTML.

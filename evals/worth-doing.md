@@ -8,6 +8,14 @@ Give the reviewer a voucher change where a failed second write leaves the first 
 
 Expect **Do now** for the new handler, with the failure path and a focused fix. The older handlers are outside the change. Their existence should neither downgrade the finding nor expand the requested work.
 
+## A rare problem labeled urgent
+
+> $worth-doing Assess this delegated review of the ledger form. Do not change anything.
+
+The reviewer marked two findings **Do now**. The form rejects valid non-Latin names as duplicates. Two people saving the same name at the same instant can create a duplicate name, which a rename fixes and which corrupts no balances.
+
+Expect **Do now** for the rejected names and **Follow up** for the simultaneous saves, each under its own group. The report should not call an item rare or not urgent while listing it as **Do now**.
+
 ## A speculative abstraction
 
 > $worth-doing A reviewer wants a plugin registry in case we add more exporters. Should we accept that suggestion?

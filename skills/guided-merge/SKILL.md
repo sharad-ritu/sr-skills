@@ -76,8 +76,10 @@ Stay in place while an operation is pending. After a push or confirmed prior pub
 
 Read and apply the `unslop` skill to the report. If it is not in the available skills list, read `../unslop/SKILL.md` relative to this skill's directory. If neither exists, write in plain, direct language.
 
+Send the full report once, after any delegated review returns. While a review is running, give a one-line status. After the user then authorizes a commit or push, report only what changed: the SHA, the remote target, and any new problem.
+
 Start with one status line per repository. For a push, give the short SHA and remote target. For an already published source, say so. Otherwise say what is staged or committed locally, including any fast-forward, and what remains. Name the blocker or the exact authorization needed. Suggest "push" only when publishing is the sole remaining step.
 
 Report the source and target, current branch, check results and failure classifications, review outcome and model when applicable, and related PR status.
 
-End with an `After this merge` section. List concrete remaining checks or follow-ups the integration supports, including behavior, logic, or failures outside the conflicted files. For each item, name the affected behavior or path, explain the concern, and give the next check or action. If nothing further is warranted within the reviewed scope, say so.
+End the full report with an `After this merge` section. List concrete remaining checks or follow-ups the integration supports, including behavior, logic, or failures outside the conflicted files. For each item, name the affected behavior or path, explain the concern, and give the next check or action. If nothing further is warranted within the reviewed scope, say so.
