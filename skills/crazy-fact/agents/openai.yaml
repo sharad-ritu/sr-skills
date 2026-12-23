@@ -1,0 +1,5 @@
+interface:
+  display_name: "Crazy Fact"
+  short_description: "One surprising, true, funny fact about your project"
+policy:
+  allow_implicit_invocation: false

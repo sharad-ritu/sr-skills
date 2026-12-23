@@ -12,8 +12,9 @@ Skills for my personal workflows with Claude Code, Codex, and other coding agent
 | [write-doc](skills/write-doc/SKILL.md) | `/write-doc` | Creates short, visual HTML or Markdown documents you can understand by skimming, with worked examples and side-by-side comparisons. |
 | [match-sibling](skills/match-sibling/SKILL.md) | `/match-sibling` | Brings a feature in line with a finished sibling feature across UI and backend. Fixes drift and asks about real differences. |
 | [brief](skills/brief/SKILL.md) | `/brief` | Investigates a feature, agrees on a short brief with you, then builds it end to end and reports case by case. |
+| [crazy-fact](skills/crazy-fact/SKILL.md) | `/crazy-fact` | Digs through your project and tells you one surprising, true fact about it. Just for fun. |
 
-The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, `write-doc`, `match-sibling`, and `brief` run only when invoked by name.
+The agent can select `just-asking` from ordinary language. `worth-doing`, `guided-merge`, `write-doc`, `match-sibling`, `brief`, and `crazy-fact` run only when invoked by name.
 
 You can invoke any skill by name. These examples show each agent's syntax:
 
@@ -124,6 +125,20 @@ $brief Add bulk import for employees, including the error report.
 It reads the code, docs, and sibling features first, without making changes, and answers what it can from them. The brief covers the outcome, what must not change, the cases with expected results, the approach, the checks, and any questions with recommended answers. Then it waits for your approval. Corrections bring back only the changed parts.
 
 Approval covers the whole brief, so it builds without pausing between parts. It returns early only when a discovery changes the outcome, what must not change, or a case. Actions your project reserves for an explicit request, such as commits, installs, and migrations, still need one unless the approved brief names them. The final report shows each case as working or unverified, then anything that differs from the brief.
+
+### crazy-fact
+
+Invoke it when you want a laugh:
+
+```text
+/crazy-fact
+```
+
+```text
+/crazy-fact Something about the auth folder.
+```
+
+It digs through git history and the code, picks the fact you are least likely to guess, and ends with the commit, line, or command that proves it. It changes nothing and gives no advice. Say "another one" for a different kind of fact.
 
 ### Combining them
 
